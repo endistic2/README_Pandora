@@ -1,6 +1,10 @@
 # The Pandora Expedition
 
-> **To be filled in:** what The Pandora Expedition is, who it is for, and its current state.
+The Pandora Expedition is a turn-based game on Roblox. You play a prisoner sent to the New World, an undiscovered continent, on an expedition ordered by Queen Pandora. From the outpost of Fort Vigil you go on expeditions with a party, vote on what to do at each event, and fight what you find.
+
+Behind the expedition is a longer story: the Queen has lived these years thousands of times, and this is her last life.
+
+> **Spoilers:** the files in `docs/` give away the whole story.
 
 ## Documentation
 
@@ -8,7 +12,14 @@ Each topic has its own file in [`docs/`](docs/).
 
 | Topic | What it covers |
 | --- | --- |
+| [Gameplay](docs/gameplay.md) | How a run works, the outpost's services, and game terms |
+| [Story](docs/story.md) | World history, the four arcs, and the endings |
+| [Characters](docs/characters.md) | Who everyone is, what they hide, and how they talk |
+| [Events](docs/events.md) | Expedition events, enemies, and what is written so far |
+| [Open questions](docs/open-questions.md) | Conflicts between drafts and unfinished parts |
 | [Decisions](docs/decisions.md) | Key choices and the reasons for them |
+
+These files are a summary. The full dialogue and event text is in the "TPE Story / Dialogue" document, which is not stored here.
 
 ## Documentation rules
 
