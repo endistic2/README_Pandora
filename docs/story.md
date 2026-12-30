@@ -1,6 +1,6 @@
 # Story
 
-The source document holds three drafts of the world's history that disagree. This file follows the last one, the "Complete Story Bible". See [open questions](open-questions.md#which-history-is-current).
+This follows the "Complete Story Bible", the last of three drafts in the source document. The other two are [no longer used](decisions.md).
 
 Years use the Imperial Calendar: IC counts from the Empire's founding, and BIC counts back from it.
 
