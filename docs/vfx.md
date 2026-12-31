@@ -38,6 +38,8 @@ This is the trick the files share most. Put the same texture in two emitters:
 
 The bright copy burns off first and leaves a dark edge. We tested it by rebuilding the Yay crescent in Studio: without its dark copies the crescent looks like pale glass, and with them it looks solid and glows. One color runs through every layer, and mostly Brightness changes.
 
+Steve's rule: use a darker copy by default, and a negative LightEmission copy for just a few layers.
+
 ## Properties
 
 "Typical" is the middle half of all 4,495 emitters.
@@ -54,7 +56,7 @@ The bright copy burns off first and leaves a dark edge. We tested it by rebuildi
 - **Orientation:** `FacingCamera` (42%) for flares, smoke and specks. `VelocityPerpendicular` (31%) for flat rings, circles and slashes. `VelocityParallel` (25%) for streaks, spikes and pillars, usually with Rotation 90 or -90.
 - **Flipbook:** 47% use one, mostly 4x4 or 8x8 in `OneShot`. OneShot ignores `FlipbookFramerate` and plays once over the lifetime, so Lifetime sets its speed. `Loop` tops out at 30 fps.
 - **RotSpeed:** 20 to 1,000 on wind and rings. Slashes stack copies turning opposite ways.
-- **ZOffset:** steps of 0.01 between flat layers, -0.01 to -2 for dark copies, 3 to 10 for impact flashes. `LockedToPart` is on for 27%, for circles and auras that must stay on the character.
+- **ZOffset:** steps of 0.01 between flat layers, -0.01 to -2 for dark copies, 3 to 10 for impact flashes. Put layers that will move on attachments named after their offset, such as `ZOffset_0.1`, so the stack is easy to read. `LockedToPart` is on for 27%, for circles and auras that must stay on the character.
 - **PointLight:** neither Brightness nor LightEmission lights the ground, so add one. Flash it, then tween Brightness to 0 while Range grows, over 0.3 to 0.9 s.
 
 ## Beta: warp, detail and erosion
@@ -104,7 +106,7 @@ Read from the final file. Every layer uses the color `92, 127, 255`.
 - The camera is fixed, so aim flat layers at it, and use screen flashes and shake only on big attacks.
 - Keep a clear gap between turns: the linger must end, or be faint, before the next move.
 - Fast white and black flips can trigger photosensitive seizures. Limit them and offer a setting to turn them off.
-- Test heavy effects on a phone.
+- Play effects with ZonitoVFX and its VFX Suite. It fails to load unless `workspace.Ignore` and `workspace.Map` exist. Test heavy effects on a phone.
 
 ## Performance rules
 

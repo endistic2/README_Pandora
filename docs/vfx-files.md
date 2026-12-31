@@ -4,7 +4,7 @@ What each of the 32 open source files Steve shared teaches. The shared method an
 
 ## Before using them in the game
 
-Techniques are free to learn from. Copying the assets or code themselves is different for these:
+Techniques are free to learn from. Steve has permission for the restricted ones but prefers that we borrow the technique. If a part is used anyway, tell Steve which one.
 
 - **LotusSlash** has a license inside: CC BY-NC 4.0 by Marcidfounddead (@Marcid). Credit is required and commercial use isn't allowed. **HanamiLotusSwarm, ArtemisArrowRain and StarStruck** look like the same creator's work but contain no license. Ask before using.
 - **firedragon** has a Splines script that forbids changing or sharing it. Write our own bezier code. **day1 and day4** (booderman529) are free to use, and credit is appreciated.
@@ -48,5 +48,5 @@ Techniques are free to learn from. Copying the assets or code themselves is diff
 
 - **Healing_VFX (10):** a ring, plus signs, specks and a faint aura. Our model for support effects.
 - **JaxelosStar (51):** a slow star with soft glows that breathe over 2 s, and five beams that act as light shafts.
-- **DARKvfx (24):** black layers with purple highlights that flicker for 0.03 to 0.25 s, in slow motion.
+- **DARKvfx (24):** a black, spiky orb with a purple core overhead, and a small one in the hand. Black layers live 0.03 to 0.25 s, so the outline keeps changing. We rebuilt it with 17 emitters: Brightness does nothing on pure black, so its paired black copies merge into one.
 - **QP2V40OS (1):** almost no particles. Black models with colored `Highlight` outlines and lightning that jumps around.
