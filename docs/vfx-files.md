@@ -47,6 +47,6 @@ Techniques are free to learn from. Steve has permission for the restricted ones 
 ## Support, auras and style
 
 - **Healing_VFX (10):** a ring, plus signs, specks and a faint aura. Our model for support effects.
-- **JaxelosStar (51):** a slow star with soft glows that breathe over 2 s, and five beams that act as light shafts.
+- **JaxelosStar (51):** a steady star with soft glows that breathe over 2 s, and a waving tail made of five beams.
 - **DARKvfx (24):** a black, spiky orb with a purple core overhead, and a small one in the hand. Black layers live 0.03 to 0.25 s, so the outline keeps changing. We rebuilt it with 17 emitters: Brightness does nothing on pure black, so its paired black copies merge into one.
 - **QP2V40OS (1):** almost no particles. Black models with colored `Highlight` outlines and lightning that jumps around.
