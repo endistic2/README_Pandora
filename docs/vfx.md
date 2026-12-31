@@ -104,6 +104,7 @@ Read from the final file. Every layer uses the color `92, 127, 255`.
 - The camera is fixed, so aim flat layers at it, and use screen flashes and shake only on big attacks.
 - Keep a clear gap between turns: the linger must end, or be faint, before the next move.
 - Fast white and black flips can trigger photosensitive seizures. Limit them and offer a setting to turn them off.
+- **Shape and value check:** compare against the reference in grayscale at several moments. Look for a clear silhouette with uneven, tapered spikes, three separate values (dark mass, mid color, bright core), and calm beats between bursts. Empty flipbook frames thin the dark mass.
 - Play effects with ZonitoVFX and its VFX Suite. It fails to load unless `workspace.Ignore` and `workspace.Map` exist. Test heavy effects on a phone.
 
 ## Performance rules
