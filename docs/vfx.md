@@ -36,9 +36,7 @@ This is the trick the files share most. Put the same texture in two emitters:
 1. **Bright copy:** Brightness 3 to 15 (up to 50 to 100 on small sparks).
 2. **Dark copy:** same color with Brightness 0.1 to 0.3, or black. ZOffset 0.01 to 1 lower, and often a slightly longer life.
 
-The bright copy burns off first and leaves a dark edge. We tested it by rebuilding the Yay crescent in Studio: without its dark copies the crescent looks like pale glass, and with them it looks solid and glows. One color runs through every layer, and mostly Brightness changes.
-
-Steve's rule: use a darker copy by default, and a negative LightEmission copy for just a few layers.
+The bright copy burns off first and leaves a dark edge. We tested it by rebuilding the Yay crescent in Studio: without its dark copies the crescent looks like pale glass, and with them it looks solid and glows. One color runs through every layer, and mostly Brightness changes. Steve's rule: use a darker copy by default, and a negative LightEmission copy for just a few layers.
 
 ## Properties
 
