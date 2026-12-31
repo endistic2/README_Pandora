@@ -36,7 +36,7 @@ This is the trick the files share most. Put the same texture in two emitters:
 1. **Bright copy:** Brightness 3 to 15 (up to 50 to 100 on small sparks).
 2. **Dark copy:** same color with Brightness 0.1 to 0.3, or black. ZOffset 0.01 to 1 lower, and often a slightly longer life.
 
-The bright copy burns off first and leaves a dark edge. We tested it by rebuilding the Yay crescent in Studio: without its dark copies the crescent looks like pale glass, and with them it looks solid and glows. One color runs through every layer, and mostly Brightness changes. Steve's rule: use a darker copy by default, and a negative LightEmission copy for just a few layers.
+The bright copy burns off first and leaves a dark edge. We tested it by rebuilding the Yay crescent in Studio: without its dark copies the crescent looks like pale glass, and with them it looks solid and glows. One color runs through every layer, and mostly Brightness changes. Steve's rule: dark copies are optional, since vibrant colors with strong contrast can do the job. When one helps, prefer a darker copy, with negative LightEmission on just a few layers.
 
 ## Properties
 
@@ -101,7 +101,7 @@ Read from the final file. Every layer uses the color `92, 127, 255`.
 
 ## For our game
 
-- The camera is fixed, so aim flat layers at it, and use screen flashes and shake only on big attacks.
+- The camera is fixed, so aim flat layers at it, and use screen flashes only on big attacks. Never add screen shake: Steve does that. Keep the character's animation visible through every effect.
 - Keep a clear gap between turns: the linger must end, or be faint, before the next move.
 - Fast white and black flips can trigger photosensitive seizures. Limit them and offer a setting to turn them off.
 - **Shape and value check:** compare against the reference in grayscale at several moments. Look for a clear silhouette with uneven, tapered spikes, three separate values (dark mass, mid color, bright core), and calm beats between bursts. Empty flipbook frames thin the dark mass.
