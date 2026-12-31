@@ -69,3 +69,15 @@ Rate 0 means the emitter only fires when a script calls `Emit`. Brightness 0.1 t
 - Keep a clear gap between turns: the linger must end, or be faint, before the next move.
 - Fast white and black flips can trigger photosensitive seizures. Limit them and offer a setting to turn them off.
 - One creator's black hole video says "RIP my fps". Test heavy effects on a phone.
+
+## Performance rules
+
+From [Zonito's VFX optimization guide](https://docs.google.com/document/d/1CjTG9GzQnLekDYAgC-IX9ZKb9u48um5fVjbeQx76wRI/edit). Follow these in every effect.
+
+- **Reuse textures:** share the same crescents, smoke and stars across effects. Many unique IDs mean long loads, flicker and slow phones.
+- **Combine small specks:** put about 10 into one sheet, such as 5x2, with flipbook mode `Loop`, FPS 0 and a random start frame.
+- **Small textures for small specks:** 420x420 at most, never 1024x1024. Search `res:420` in ZonitoVisuals.
+- **Particle count:** rate is usually fine, because Roblox lowers it on weak devices. Take care near the camera, when an effect is spammed, when a script calls `Emit` (which skips that lowering), or at 1,000 or more particles in one effect.
+- **Mesh flipbooks:** keep them for cutscenes, with few frames, and reuse one where possible. All their textures stay loaded, so unload the fade-in and fade-out frames once played, and the rest when the scene ends.
+- **Play effects on clients:** the server tells nearby players' games to play them, and holds no VFX itself. After cloning an emitter, wait at least `task.wait(.03)` before `Emit`.
+- **Beam segments:** a straight beam needs its number of transparency keyframes plus 1, or 2 if fully opaque. For a curved beam, add segments until it looks right.
