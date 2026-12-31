@@ -1,8 +1,6 @@
 # VFX
 
-How we build battle effects, learned from Steve's reference videos. The videos themselves are explained in [VFX breakdowns](vfx-breakdowns.md).
-
-Notes marked *(guess)* come from watching, not from a file. Correct them once the effect's `.rbxm` has been checked.
+How we build battle effects, learned from Steve's reference videos ([VFX breakdowns](vfx-breakdowns.md)) and from the 32 open source files Steve shared ([VFX files](vfx-files.md)), which hold 4,495 emitters.
 
 ## Tags
 
@@ -31,44 +29,82 @@ Support effects skip the impact frame. They loop softly, rise upward and keep th
 | Specks | Small stars and sparks | Fills gaps and outlives the burst |
 | Ground | Cracks, rocks, glow, `PointLight` | Ties the effect to the world |
 
-## Controls
+## The bright and dark pair
 
-- **Transparency:** bright layers appear at once and fade fast. Many flipbooks also break into pieces, so the shape dissolves instead of only dimming.
-- **Size:** grow quickly, then slow down. Shrinking to a point reads as gathering or as ending.
-- **Squash:** above 0 makes a particle tall and thin, below 0 makes it short and wide. Change it over the particle's life for streaks and pops.
-- **Color:** one main color, a white core and a dark partner. Most library textures are white or gray, so the emitter sets the color.
-- **Light:** `Brightness` makes a layer glow and `LightEmission` blends it additively. Neither lights the ground, so add a `PointLight`.
-- **Orientation:** `FacingCamera` for flares and smoke, `VelocityPerpendicular` for flat ground circles, `VelocityParallel` for streaks.
-- **ZOffset:** decides which layer draws in front. Dark layers go slightly behind, flashes well in front.
+This is the trick the files share most. Put the same texture in two emitters:
+
+1. **Bright copy:** Brightness 3 to 15 (up to 50 to 100 on small sparks).
+2. **Dark copy:** same color with Brightness 0.1 to 0.3, or black. ZOffset 0.01 to 1 lower, and often a slightly longer life.
+
+The bright copy burns off first and leaves a dark edge. We tested it by rebuilding the Yay crescent in Studio: without its dark copies the crescent looks like pale glass, and with them it looks solid and glows. One color runs through every layer, and mostly Brightness changes.
+
+## Properties
+
+"Typical" is the middle half of all 4,495 emitters.
+
+- **Lifetime:** typical 0.3 to 0.9 s. Flashes 0.03 to 0.11, slashes 0.1 to 0.4, smoke 0.7 to 3, ground cracks up to 6.
+- **Rate and Emit:** 86% are switched off and fired by a script, using the attributes `EmitCount` (47% use 1, 20% use 2), `EmitDelay` and `EmitDuration`. Bursts of specks use 10 to 70. Looping auras use a high Rate and a short life.
+- **Brightness:** typical 1 to 15. Small sparks and flashes go to 40 and above.
+- **LightEmission:** 0 on 54%, for shapes and smoke, so dark layers stay dark. 1 on 25%, for flares and glows. Below 0 on 8%, to keep fire and slashes solid and saturated.
+- **LightInfluence:** 0 on 90%, so the effect looks the same day and night. Smoke, dust and rocks use 0.2 to 1 so they fit the scene. Brightness only works fully at 0.
+- **Size:** 54% grow, fast at first: about 55% of full size at 0.2 of the life, 80% at 0.4, 97% at 0.7. Flashes and specks shrink to 0. Size keys that jump to 0 and back make a twinkle.
+- **Transparency:** 46% fade out, 37% stay solid and let the flipbook or size end them. Loops fade in and out (1, 0, 1). Wind rings start at 0.7 to 0.95.
+- **Squash:** above 0 is tall and thin, below 0 short and wide. 72% leave it at 0. Streaks grow from 0 to 1 to 3 over their life, and stars pop open the other way.
+- **Speed and Drag:** still layers use Speed about 0.001, because velocity orientations need a direction. Streaks use a wide speed range with Drag 5 to 15, so they shoot out and then hang. Drag is the time constant that halves speed, and below 0 it speeds up. SpreadAngle `0, 180` with a sideways EmissionDirection makes a flat ring of smoke or sparks.
+- **Orientation:** `FacingCamera` (42%) for flares, smoke and specks. `VelocityPerpendicular` (31%) for flat rings, circles and slashes. `VelocityParallel` (25%) for streaks, spikes and pillars, usually with Rotation 90 or -90.
+- **Flipbook:** 47% use one, mostly 4x4 or 8x8 in `OneShot`. OneShot ignores `FlipbookFramerate` and plays once over the lifetime, so Lifetime sets its speed. `Loop` tops out at 30 fps.
+- **RotSpeed:** 20 to 1,000 on wind and rings. Slashes stack copies turning opposite ways.
+- **ZOffset:** steps of 0.01 between flat layers, -0.01 to -2 for dark copies, 3 to 10 for impact flashes. `LockedToPart` is on for 27%, for circles and auras that must stay on the character.
+- **PointLight:** neither Brightness nor LightEmission lights the ground, so add one. Flash it, then tween Brightness to 0 while Range grows, over 0.3 to 0.9 s.
+
+## Beta: warp, detail and erosion
+
+From [Roblox's announcement](https://devforum.roblox.com/t/studio-beta-particleemitter-secondary-detail-texture-warp-and-alpha-erosion-effects/5016333) (4 December 2026). Turn it on in Studio under File > Beta Features > "ParticleEmitter Detail & Warp Effects", then restart.
+
+**Published games don't show these effects yet.** Players see the plain particle, so every effect must also look good without them.
+
+- **Warp** bends the texture so it ripples like flame or water. `WarpContent` is a noise or normal map, `BaseWarpStrength` sets how far, and `WarpScrollSpeedX/Y` makes it flow. Strength 1 moves the image up to 10% of its width.
+- **Detail** adds a second texture inside the first one, with its own size, squash and scroll. It never makes the particle more solid.
+- **`AlphaErosion`** dissolves soft areas first and keeps bright parts crisp: a cheap way to break up smoke or a slash. Cost: no extra batches, but twice the vertex data. Warp costs more than detail, so keep warp textures small.
+
+**Yay crescent settings:** all its layers warp with scroll X 1 to 2 and rotation -90, along the crescent. The bright copy uses strength 1.5 and warp size 0.2. The dark copies use 3 and 0.5, so they ripple more. Detail scrolls at Y -0.6 with size 1 to 2 and squash 1. It doesn't use erosion.
+
+## Timing from the scripts
+
+| Moment | Real values |
+| --- | --- |
+| Charge | 0.25 to 1.1 s. Trails curve inward and a circle pops open fast |
+| Travel | 0.3 to 0.95 s along a bezier curve, slow start and fast end |
+| Impact frame | 0.06 s high contrast, then 0.06 s inverted |
+| Impact emit | 0.01 to 0.1 s *before* the projectile arrives |
+| Camera | FOV 60 to 67 or blur 6 to 10 for 0.1 s, back to normal over 0.5 s |
+| Slow motion | Every emitter's `TimeScale` to 0.1 in 0.25 s, then back to 1 |
+| Combo, repeats | Slashes 0.33 to 0.66 s apart, hits mid swing. Copies of one burst 0.06 to 0.15 s apart |
+| Cleanup | Looping emitters off at impact, destroy after 1.5 to 5 s |
+
+**Mesh effects:** each has an invisible Start and End copy, and a script or plugin tweens between them in 0.15 to 0.6 s. A decal `Color3` far above 255, such as 2,555, makes the mesh glow.
 
 ## Real settings: Astral Sword
 
-Read from the Properties window in Zonito's build video. He was still editing, so final values may differ. Every layer uses the color `92, 127, 255`; only brightness changes.
+Read from the final file. Every layer uses the color `92, 127, 255`.
 
-| Layer | Texture in our library | Settings |
+| Layer | Texture | Settings |
 | --- | --- | --- |
-| Blade streaks | Spec25 | Brightness not shown, `VelocityParallel`, squash -1, life 0.1 to 0.5, rate 60 |
-| Blade glow | Spec25 | Brightness 6, size 3, ZOffset 1 |
-| Blade energy | Beam from hilt to tip | Brightness 3, texture length 15, texture speed 1, ZOffset 0.3 |
-| Circle, dark base | 3D Orb Overlay Downward | Brightness 0.1, size 14, `VelocityPerpendicular`, ZOffset -0.1 |
-| Circle, bright lines | Prism Circle | Brightness 3, size 13, `VelocityPerpendicular`, ZOffset about -0.01 |
-| Rising stars | Star102 | Disc shape, speed 3 to 6, drag 0.3, life 0.8 to 1.2, rate 60 |
-| Impact, dark | Impact37 | Brightness 0.1, ZOffset 3.5, life about 0.07 to 0.11, rate 0 |
-| Impact, flare | Flare295New | Brightness 1, LightEmission 1, size about 50, ZOffset 5 |
-| Impact, smoke | Fancy Dissapearing Smoke | Speed 35 to 65, spread 0/180, life 0.6 to 1.5, rate 0 |
+| Blade streaks, glow | Star102, Spec25 | Brightness 6 and a 0.3 dark copy, `VelocityParallel`, squash -1, life 0.1 to 0.5, rate 60 |
+| Blade energy | 4 beams from hilt to tip | Brightness 0.2 to 2, texture length 16 to 49, texture speed 0.2 to 0.4 |
+| Circle, lines | Circle53, Circle18, Simple Jagged Circle | Brightness 6 and a 0.1 dark copy, `VelocityPerpendicular`. Prism Circle below at Brightness 0.2, size 12 |
+| Impact, flash | Spec19 | LightEmission 1, Brightness 5, size 60, life 0.05, ZOffset 5, then a softer one that fades over 3.5 s |
+| Impact, shapes | Impact37 (3 versions), Impact432, Star102 | Bright and dark versions. Star102 shoots upward, squash -1 |
+| Impact, smoke | Smoke flipbook | 70 particles in a flat ring, speed 50 to 65, Drag 5 |
 
-The texture IDs in the video match our library for Spec25, 3D Orb Overlay Downward, Prism Circle, Star102 and Impact37. Our Flare295New has a different ID, and the smoke's ID wasn't readable.
-
-Rate 0 means the emitter only fires when a script calls `Emit`. Brightness 0.1 turns a normal texture into a dark layer.
-
-**Its script, in order:** show the circle and tween its light to brightness 5 (0.25 s), spin the sword 180 degrees (0.3 s, Circular), drop it (0.4 s, Back In). It waits only 0.3 s, so the impact starts before the drop finishes. Then it shakes the camera, flashes the screen pale blue, fades the light over 0.85 s, stops the looping emitters and emits the impact.
+**Its script, in order:** show the circle and tween its light to brightness 5 (0.25 s), spin the sword 180 degrees (0.3 s, Circular), wait 0.35 s, drop it (0.4 s, Back In). The impact starts 0.3 s into the drop, just before it ends. Then the camera shakes, the screen flashes pale blue (0.2 s), the light fades while its range grows to 50 (0.85 s), looping emitters stop and the impact emits. Cleanup is at 5 s.
 
 ## For our game
 
 - The camera is fixed, so aim flat layers at it, and use screen flashes and shake only on big attacks.
 - Keep a clear gap between turns: the linger must end, or be faint, before the next move.
 - Fast white and black flips can trigger photosensitive seizures. Limit them and offer a setting to turn them off.
-- One creator's black hole video says "RIP my fps". Test heavy effects on a phone.
+- Test heavy effects on a phone.
 
 ## Performance rules
 

@@ -18,6 +18,7 @@ Each topic has its own file in [`docs/`](docs/).
 | [Events](docs/events.md) | Expedition events, enemies, and what is written so far |
 | [VFX](docs/vfx.md) | How we layer and time battle effects, with real settings |
 | [VFX breakdowns](docs/vfx-breakdowns.md) | Steve's reference videos, explained one by one |
+| [VFX files](docs/vfx-files.md) | What each of Steve's 32 open source effects teaches, and license limits |
 | [Open questions](docs/open-questions.md) | Conflicts between drafts and unfinished parts |
 | [Decisions](docs/decisions.md) | Key choices and the reasons for them |
 
