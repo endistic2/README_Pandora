@@ -6,7 +6,7 @@ What each of the 32 open source files Steve shared teaches. The shared method an
 
 Techniques are free to learn from. Steve has permission for the restricted ones but prefers that we borrow the technique. If a part is used anyway, tell Steve which one.
 
-- **LotusSlash** has a license inside: CC BY-NC 4.0 by Marcidfounddead (@Marcid). Credit is required and commercial use isn't allowed. **HanamiLotusSwarm, ArtemisArrowRain and StarStruck** look like the same creator's work but contain no license. Ask before using.
+- **LotusSlash, HanamiLotusSwarm, ArtemisArrowRain and StarStruck:** the textures' original creator is unknown. List the asset IDs of any you use, so they can be replaced.
 - **firedragon** has a Splines script that forbids changing or sharing it. Write our own bezier code. **day1 and day4** (booderman529) are free to use, and credit is appreciated.
 
 ## Slashes
